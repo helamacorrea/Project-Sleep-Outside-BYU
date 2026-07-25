@@ -26,10 +26,11 @@ function renderCartContents() {
 }
 
 function cartItemTemplate(item) {
+  const imgSrc = item.Images?.PrimaryMedium || item.Images?.PrimarySmall || item.Image;
   const newItem = `<li class="cart-card divider">
   <a href="#" class="cart-card__image">
     <img
-      src="${item.Image}"
+      src="${imgSrc}"
       alt="${item.Name}"
     />
   </a>

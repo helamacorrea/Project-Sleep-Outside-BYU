@@ -94,6 +94,20 @@ p {
   margin-top: -1.7em;
 }
 
+.categories {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.h2-categ {
+  text-align: center;
+  margin: 20px;
+  padding-top: 20px;
+}
 /* utility classes */
 .highlight {
   color: var(--tertiary-color);
