@@ -317,6 +317,53 @@ button {
 /* Search style end*/
 
 
+/* Checkout page styles */
+.checkout-btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: #00754a;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  margin-top: 1rem;
+}
+
+.checkout-btn:hover {
+  background: #005f3b;
+}
+
+
+.checkout-page {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+/* Checkout form*/
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.checkout-form label {
+  display: block;
+}
+
+.checkout-form input {
+  width: 100%;
+}
+
+.checkout-summary {
+  flex: 1;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+/* Checkout page styles end */
+
+
 @media screen and (min-width: 500px) {
   body {
     max-width: 1080px;
@@ -346,6 +393,12 @@ button {
     width: 100%;
   }
 
+ 
+  .checkout-page {
+    flex-direction: column;
+  }
+
+
 }
 
 footer {
@@ -359,4 +412,5 @@ footer {
   text-align: right;
   margin-left: 12px;
 }
+
 

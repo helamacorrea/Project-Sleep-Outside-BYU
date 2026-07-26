@@ -1,7 +1,10 @@
 import { getLocalStorage, loadHeaderFooter } from "./utils.mjs";
 import { getParam } from "./utils.mjs";
+import CheckoutProcess from "./checkoutProcess.mjs";
 
 loadHeaderFooter();
+
+const checkoutProcess = new CheckoutProcess("so-cart", ".checkout-summary");
 
 function renderCartContents() {
   const cartItems = getLocalStorage("so-cart");
