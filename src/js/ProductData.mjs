@@ -1,27 +1,41 @@
-const baseURL = import.meta.env.VITE_SERVER_URL
-
-function convertToJson(res) {
-  if (res.ok) {
-    return res.json();
-  } else {
-    throw new Error("Bad Response");
+function resolveCategoryFile(category) {
+  switch ((category || "tents").toLowerCase()) {
+    case "backpacks":
+      return "/json/backpacks.json";
+    case "sleeping-bags":
+    case "sleeping_bags":
+      return "/json/sleeping-bags.json";
+    case "tents":
+    default:
+      return "/json/tents.json";
   }
 }
 
-export default class ProductData {
-  constructor() {
-    
+async function loadJson(path) {
+  const response = await fetch(path);
+  if (!response.ok) {
+    throw new Error(`Failed to load ${path}`);
   }
+  return response.json();
+}
+
+export default class ProductData {
+  constructor() { }
 
   async getData(category) {
-    const response = await fetch(`${baseURL}products/search/${category}`);
-    const data = await convertToJson(response);
-    return data.Result;
+    const path = resolveCategoryFile(category);
+    return loadJson(path);
   }
 
   async findProductById(id) {
-    const response = await fetch(`${baseURL}product/${id}`);
-    const data = await convertToJson(response);
-    return data.Result;
+    const categories = ["tents", "backpacks", "sleeping-bags"];
+    for (const category of categories) {
+      const list = await this.getData(category);
+      const product = list.find((item) => item.Id === id);
+      if (product) {
+        return product;
+      }
+    }
+    throw new Error(`Product with ID ${id} not found.`);
   }
 }
