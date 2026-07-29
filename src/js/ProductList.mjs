@@ -1,33 +1,18 @@
-import { renderListWithTemplate } from "./utils.mjs";
-
-function normalizeImagePath(imagePath) {
-  if (!imagePath) {
-    return "";
-  }
-
-  if (imagePath.startsWith("../images/")) {
-    return imagePath.replace("../images/", "/images/");
-  }
-
-  if (imagePath.startsWith("./images/")) {
-    return imagePath.replace("./images/", "/images/");
-  }
-
-  return imagePath;
-}
+import { renderListWithTemplate } from './utils.mjs';
 
 function productCardTemplate(product) {
-  const imageSrc = normalizeImagePath(product.Images?.PrimaryMedium || product.Image);
-  const brandName = product.Brand?.Name || "";
-
-  return `<li class="product-card">
-    <a href="/product_pages/index.html?product=${product.Id}">
-      <img src="${imageSrc}" alt="Image of ${product.Name}">
-      <h3 class="card__brand">${brandName}</h3>
-      <h2 class="card__name">${product.NameWithoutBrand}</h2>
-      <p class="product-card__price">$${product.FinalPrice || product.ListPrice}</p>
-    </a>
-  </li>`;
+  const productUrl = `/product_pages/index.html?product=${product.Id}`;
+  const imageUrl = product.Images?.PrimaryMedium || product.Image;
+  return `
+    <li class="product-card">
+      <a href="${productUrl}">
+        <img src="${imageUrl}" alt="${product.NameWithoutBrand}" />
+        <h3 class="card__brand">${product.Brand?.Name || ''}</h3>
+        <h2 class="card__name">${product.NameWithoutBrand}</h2>
+        <p class="product-card__price">$${product.FinalPrice.toFixed(2)}</p>
+      </a>
+    </li>
+  `;
 }
 
 export default class ProductList {
@@ -38,11 +23,11 @@ export default class ProductList {
   }
 
   async init() {
-    const data = await this.dataSource.getData(this.category);
-    this.renderList(data);
+    const list = await this.dataSource.getData(this.category);
+    this.renderList(list);
   }
 
   renderList(list) {
-    renderListWithTemplate(productCardTemplate, this.listElement, list, "afterbegin", true);
+    renderListWithTemplate(productCardTemplate, this.listElement, list, 'afterbegin', true);
   }
 }

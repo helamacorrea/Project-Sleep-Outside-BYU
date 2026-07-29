@@ -1,38 +1,20 @@
-import ProductData from "./ProductData.mjs";
-import ProductList from "./ProductList.mjs";
-import { loadHeaderFooter, getParam } from "./utils.mjs";
+import ProductData from './ProductData.mjs';
+import ProductList from './ProductList.mjs';
+import { getParam } from './utils.mjs';
 
-loadHeaderFooter();
+const category = getParam('category') || 'tents';
+const dataSource = new ProductData(category);
+const listElement = document.querySelector('.product-list');
+const pageTitle = document.querySelector('.products h2');
 
-const category = getParam("category") || "tents";
+const categoryLabel = category
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
 
-const formattedCategory = category
-  .split("-")
-  .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-  .join(" ");
-
-const titleElement = document.querySelector(".title");
-if (titleElement) {
-  titleElement.textContent = formattedCategory;
+if (pageTitle) {
+    pageTitle.textContent = `Top Products: ${categoryLabel}`;
 }
 
-document.title = `Sleep Outside | ${formattedCategory}`;
-
-const dataSource = new ProductData();
-const listElement = document.querySelector(".product-list");
-const productList = new ProductList(category, dataSource, listElement);
-
-productList.init();
-
-function countElements() {
-  const items = JSON.parse(localStorage.getItem("so-cart")) || [];
-  const cartElement = document.querySelector("#cart-count");
-
-  if (!cartElement) {
-    return;
-  }
-
-  cartElement.innerHTML = `Qty: ${items.length}`;
-}
-
-countElements();
+const myList = new ProductList(category, dataSource, listElement);
+myList.init();
