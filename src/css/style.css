@@ -296,3 +296,31 @@ footer {
   font-size: var(--small-font);
   padding: 1em;
 }
+
+.alert {
+  background: #fff8f0;
+  border: 1px solid #f2b57f;
+  color: #4b2b0d;
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 8px;
+}
+
+.alert__content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.alert__message {
+  flex: 1;
+}
+
+.alert__close {
+  background: transparent;
+  border: none;
+  color: #4b2b0d;
+  font-size: 1.5rem;
+  cursor: pointer;
+}

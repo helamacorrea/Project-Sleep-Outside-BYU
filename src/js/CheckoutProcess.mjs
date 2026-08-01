@@ -1,4 +1,4 @@
-import { getLocalStorage } from './utils.mjs';
+import { alertMessage, getLocalStorage } from './utils.mjs';
 import ExternalServices from './ExternalServices.mjs';
 
 export default class CheckoutProcess {
@@ -87,14 +87,19 @@ export default class CheckoutProcess {
     }
 
     async checkout(form) {
-        const order = this.formDataToJSON(form);
-        order.orderDate = new Date().toISOString();
-        order.orderTotal = this.orderTotal.toFixed(2);
-        order.tax = this.tax.toFixed(2);
-        order.shipping = this.shipping;
-        order.items = this.packageItems(this.list);
+        try {
+            const order = this.formDataToJSON(form);
+            order.orderDate = new Date().toISOString();
+            order.orderTotal = this.orderTotal.toFixed(2);
+            order.tax = this.tax.toFixed(2);
+            order.shipping = this.shipping;
+            order.items = this.packageItems(this.list);
 
-        return await this.externalServices.checkout(order);
+            return await this.externalServices.checkout(order);
+        } catch (err) {
+            console.error('Checkout error:', err);
+            throw err;
+        }
     }
 
     async handleSubmit(event) {
@@ -111,10 +116,16 @@ export default class CheckoutProcess {
         try {
             const response = await this.checkout(form);
             console.log('Checkout response:', response);
-            alert('Order sent successfully.');
+            localStorage.removeItem(this.key);
+            window.location.href = 'success.html';
         } catch (error) {
             console.error('Checkout failed:', error);
-            alert('Order submission failed. Check the console for details.');
+            const message = error && error.message ? error.message : 'Order submission failed.';
+            if (typeof message === 'object') {
+                alertMessage(JSON.stringify(message));
+            } else {
+                alertMessage(message);
+            }
         }
     }
 }
