@@ -18,6 +18,12 @@ export default class ProductDetails {
     document
       .getElementById('addToCart')
       .addEventListener('click', this.addProductToCart.bind(this));
+
+    document
+      .getElementById("saveComment")
+      .addEventListener("click", this.saveComment.bind(this));
+
+    this.loadComments();
   }
 
   addProductToCart() {
@@ -37,6 +43,55 @@ export default class ProductDetails {
   renderProductDetails() {
     productDetailsTemplate(this.product);
   }
+
+
+
+  saveComment() {
+    const textarea = document.getElementById("commentInput");
+    const text = textarea.value.trim();
+
+    if (!text) return;
+
+    const key = `comments-${this.productId}`;
+
+    const comments = getLocalStorage(key) || [];
+
+    comments.push({
+      text,
+      date: new Date().toLocaleString()
+    });
+
+    setLocalStorage(key, comments);
+
+    textarea.value = "";
+
+    this.loadComments();
+  }
+
+  loadComments() {
+    const key = `comments-${this.productId}`;
+    const comments = getLocalStorage(key) || [];
+
+    const container = document.getElementById("commentsList");
+
+    if (comments.length === 0) {
+      container.innerHTML = "<p>No comments yet.</p>";
+      return;
+    }
+
+    container.innerHTML = comments
+      .map(
+        comment => `
+          <div class="comment">
+            <p>${comment.text}</p>
+            <small>${comment.date}</small>
+          </div>
+        `
+      )
+      .join("");
+  }
+
+
 }
 
 function productDetailsTemplate(product) {
